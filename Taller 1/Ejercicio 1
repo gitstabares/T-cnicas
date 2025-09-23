@@ -1,8 +1,59 @@
-palabras = {"apple":"manzana","pear":"pera"}
+import json
 
-with open("diccionario.txt","w") as archivo:
-    archivo.write(str(palabras))
+directorio = "Taller 1/diccionario.json"
 
-with open("diccionario.txt","r") as archivo:
-    contenido = dict(archivo.read())
-    print(contenido)
+try:
+    with open(directorio, "r", encoding="utf-8") as archivo:
+        diccionario = json.load(archivo)
+        archivo.close()
+except (FileNotFoundError, json.JSONDecodeError):
+    diccionario = {}
+
+while True:
+    op = int(input("--------------------" \
+    "\n---Menu Principal---" \
+    "\n1. Agregar nueva palabra" \
+    "\n2. Buscar palabra" \
+    "\n3. Editar palabra" \
+    "\n4. Eliminar palabra" \
+    "\n5. Iniciar evaluación" \
+    "\n6. Salir" \
+    "\nIngrese una opción: "))
+    if not (1 <= op <= 6):
+        print("Opción no válida")
+    else:
+        if op == 1:
+            palabra = input("Ingrese la palabra en inglés que quiere agregar: ")
+            if palabra in diccionario:
+                print("La palabra ya se encuentra en el diccionario")
+            else:
+                diccionario[palabra] = input("Ingrese su significado en español: ")
+                print("Palabra agregada con éxito")
+        elif op == 2:
+            palabra = input("Que palabra desea buscar?: ")
+            if palabra in diccionario:
+                print(f"El significado de {palabra} es {diccionario[palabra]}.")
+            else:
+                print("La palabra no se encuentra en el diccionario")
+        elif op == 3:
+            palabra = input("Que palabra desea editar?: ")
+            if palabra in diccionario:
+                diccionario[palabra] = input("Ingrese el nuevo significado en español: ")
+            else:
+                print("La palabra no se encuentra en el diccionario")
+            print("Palabra editada con éxito")
+        elif op == 4:
+            palabra = input("Que palabra desea eliminar?: ")
+            if palabra in diccionario:
+                diccionario.pop(palabra)
+            else:
+                print("La palabra no se encuentra en el diccionario")
+            print("Palabra eliminada con éxito")
+        elif op == 5:
+            pass
+        elif op == 6:
+            with open(directorio, "w", encoding="utf-8") as archivo:
+                json.dump(diccionario,archivo)
+                archivo.close()
+            break
+        input()
